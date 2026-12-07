@@ -12,7 +12,7 @@ export default async function handler(
   res: NextApiResponse
 ) {
   if (req.method === "GET") {
-    const { id } = req.query;
+    const { id } = req.query as { id: string };
 
     const query = singleUserQuery(id);
     const userVideosQuery = userCreatedPostsQuery(id);
