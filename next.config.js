@@ -1,10 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   images: {
-    domains: ['media-exp1.licdn.com','lh3.googleusercontent.com'],
-  }
-}
+    remotePatterns: [
+      { protocol: 'https', hostname: 'media-exp1.licdn.com' },
+      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
+    ],
+  },
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

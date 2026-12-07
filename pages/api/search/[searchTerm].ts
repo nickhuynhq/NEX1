@@ -7,7 +7,7 @@ export default async function handler(
   res: NextApiResponse
 ) {
   if (req.method === "GET") {
-    const {searchTerm} = req.query;
+    const { searchTerm } = req.query as { searchTerm: string };
 
     const videosQuery = searchPostsQuery(searchTerm);
 

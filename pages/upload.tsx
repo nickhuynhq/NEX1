@@ -2,10 +2,9 @@ import React, { useState } from "react";
 import { useRouter } from "next/router";
 import { FaCloudUploadAlt } from "react-icons/fa";
 import axios from "axios";
-import { SanityAssetDocument } from "@sanity/client";
+import type { SanityAssetDocument } from "@sanity/client";
 
 import useAuthStore from "../store/authStore";
-import { client } from "../utils/client";
 import { topics } from "../utils/constants";
 import { BASE_URL } from "../utils";
 
@@ -32,15 +31,17 @@ const Upload = () => {
     if (fileTyoes.includes(selectedFile.type)) {
       setIsLoading(true);
 
-      client.assets
-        .upload("file", selectedFile, {
-          contentType: selectedFile.type,
-          filename: selectedFile.name,
+      // Uploads go through our API route so the Sanity token stays on the server.
+      axios
+        .post<SanityAssetDocument>(`${BASE_URL}/api/upload`, selectedFile, {
+          headers: {
+            "Content-Type": selectedFile.type,
+            "X-Filename": encodeURIComponent(selectedFile.name),
+          },
         })
-        .then((data) => {
-          setVideoAsset(data);
-          setIsLoading(false);
-        });
+        .then(({ data }) => setVideoAsset(data))
+        .catch(() => setWrongFileType(true))
+        .finally(() => setIsLoading(false));
     } else {
       setIsLoading(false);
       setWrongFileType(true);
@@ -139,7 +140,7 @@ const Upload = () => {
             )}
             {wrongFileType && (
               <p className="text-center text-xl text-red-400 text-semibold mt-4 w-[250px] ">
-                Please select a video file
+                Please choose an MP4, WebM or Ogg video under 4.5 MB
               </p>
             )}
           </div>

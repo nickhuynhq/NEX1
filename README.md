@@ -64,7 +64,7 @@ $ npm install
 
 3. Create your own .env.development file
 ```
-NEXT_PUBLIC_SANITY_TOKEN = <YOUR_SANITY_TOKEN>
+SANITY_TOKEN = <YOUR_SANITY_TOKEN>  # server-only; never prefix with NEXT_PUBLIC_
 
 NEXT_PUBLIC_GOOGLE_API_TOKEN = <YOUR_GOOGLE_API_TOKEN>
 
